@@ -1,12 +1,10 @@
 <!-- markdownlint-disable-next-line -->
-<!--
 ![marketing_assets_banner](https://github.com/user-attachments/assets/b8b4ae5c-06bb-46a7-8d94-903a04595036)
-[![GitHub License](https://img.shields.io/github/license/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/abiotic-factor-server-docker/blob/main/LICENSE)
-[![GitHub Release](https://img.shields.io/github/v/release/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/abiotic-factor-server-docker/releases)
-[![GitHub Repo stars](https://img.shields.io/github/stars/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/abiotic-factor-server-docker)
+[![GitHub License](https://img.shields.io/github/license/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/bellwright-server-docker/blob/main/LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/bellwright-server-docker/releases)
+[![GitHub Repo stars](https://img.shields.io/github/stars/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/bellwright-server-docker)
 [![Discord](https://img.shields.io/discord/798321161082896395?style=for-the-badge&label=Discord&labelColor=5865F2&color=6aa84f)](https://discord.gg/indifferentbroccoli)
-[![Docker Pulls](https://img.shields.io/docker/pulls/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://hub.docker.com/r/indifferentbroccoli/abiotic-factor-server-docker)
--->
+[![Docker Pulls](https://img.shields.io/docker/pulls/indifferentbroccoli/bellwright-server-docker?style=for-the-badge&color=6aa84f)](https://hub.docker.com/r/indifferentbroccoli/bellwright-server-docker)
 Game server hosting
 
 Fast RAM, high-speed internet
@@ -74,24 +72,24 @@ docker run -d \
     -p 27265:27265/udp \
     --env-file .env \
     -v ./server-files:/data/server-files \
+    indifferentbroccoli/bellwright-server-docker
 ```
-<!--
+
 ## Environment Variables
 
 | Variable          | Default                                    | Info                                                                          |
 |-------------------|--------------------------------------------|-------------------------------------------------------------------------------|
 | SERVER_NAME       | Indifferent Broccoli Abiotic Factor Server | Name shown in the server browser                                              |
 | SERVER_PASSWORD   |                                            | Password required to join. Leave empty for no password                        |
-| ADMIN_PASSWORD    |                                            | Password for in-game admin. Leave empty to disable                            |
 | MAX_PLAYERS       | 6                                          | Maximum number of players                                                     |
 | GAME_PORT         | 7777                                       | Game port. Must match the published host port                                 |
-| QUERY_PORT        | 27015                                      | Query port. Must match the published host port                                |
-| WORLD_NAME        | MyWorld                                    | Name of the world save folder                                                 |
+| QUERY_PORT        | 27015                                      | Query port. Steam query port.                                                 |
+| PING_PORT         | 27265                                      | Ping port. Use for the server browser.                                        |
+| WORLD_NAME        | MyWorld                                    | Name of the world save file                                                   |
 | UPDATE_ON_START   | true                                       | Download and validate server files on every startup. Set to `false` to skip   |
 | STEAM_BRANCH      | public                                     | Steam branch to install                                                       |
 | BACKUPS_TO_KEEP   | 2                                          | Number of world backups taken on startup to keep                              |
-| MODS              |                                            | Optional: mod.io mod IDs separated by semicolons, e.g. `6411576;6366173`      |
-| MODIO_TOKEN       |                                            | Optional: [mod.io personal access token](https://mod.io/me/access#tokens) only necessary with paid for mods |
+| MOD_IDS           |                                            | Optional: Steam Workshop mod IDs separated by semicolons, e.g. `6411576;6366173` |
 
 ## Port Forwarding
 
@@ -99,17 +97,15 @@ Forward the following ports to your server:
 
 * `7777/udp` - Game port
 * `27015/udp` - Query port
+* `27265/udp` - Server Browser port
 
 > [!NOTE]
 > The server advertises its own ports to Steam, so to use different ports change `GAME_PORT`/`QUERY_PORT`
 > and publish them on the same host port, e.g. `7780:7780/udp`. Mapping `7780:7777/udp` will not work.
 
-> [!NOTE]
-> Mods are downloaded fresh with every restart.
-
 ## Support
 
 For issues and questions:
-* GitHub Issues: [Report an issue](https://github.com/indifferentbroccoli/abiotic-factor-server-docker/issues)
+* GitHub Issues: [Report an issue](https://github.com/indifferentbroccoli/bellwright-server-docker/issues)
 * Game Server Hosting: [indifferentbroccoli.com](https://indifferentbroccoli.com)
 -->
