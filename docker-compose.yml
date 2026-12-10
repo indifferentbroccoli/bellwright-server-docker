@@ -1,7 +1,7 @@
 ---
 services:
   bellwright:
-    build: .
+    image: indifferentbroccoli/bellwright-server-docker
     restart: unless-stopped
     container_name: bellwright
     stop_grace_period: 30s
