@@ -23,4 +23,8 @@ fi
 LogAction "Starting server"
 LogInfo "Arguments: ${args[*]}"
 
+if [ -n "$SERVER_PASSWORD" ]; then
+    args+=("-ServerPassword=${SERVER_PASSWORD}")
+fi
+
 wine $SERVER_DIR/Bellwright/Binaries/Win64/BellwrightServer-Win64-Shipping.exe "${args[@]}"
