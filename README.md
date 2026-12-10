@@ -5,6 +5,7 @@
 [![GitHub Repo stars](https://img.shields.io/github/stars/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/bellwright-server-docker)
 [![Discord](https://img.shields.io/discord/798321161082896395?style=for-the-badge&label=Discord&labelColor=5865F2&color=6aa84f)](https://discord.gg/indifferentbroccoli)
 [![Docker Pulls](https://img.shields.io/docker/pulls/indifferentbroccoli/bellwright-server-docker?style=for-the-badge&color=6aa84f)](https://hub.docker.com/r/indifferentbroccoli/bellwright-server-docker)
+
 Game server hosting
 
 Fast RAM, high-speed internet
@@ -40,7 +41,7 @@ Copy the .env.example file to a new file called .env. Then use either `docker co
 ```yaml
 services:
   bellwright:
-    build: .
+    image: indifferentbroccoli/bellwright-server-docker
     restart: unless-stopped
     container_name: bellwright
     stop_grace_period: 30s
@@ -80,7 +81,7 @@ docker run -d \
 | Variable          | Default                                    | Info                                                                          |
 |-------------------|--------------------------------------------|-------------------------------------------------------------------------------|
 | SERVER_NAME       | Indifferent Broccoli Abiotic Factor Server | Name shown in the server browser                                              |
-| SERVER_PASSWORD   |                                            | Password required to join. Leave empty for no password                        |
+| SERVER_PASSWORD   | changeme                                   | Password required to join. Leave empty for no password                        |
 | MAX_PLAYERS       | 6                                          | Maximum number of players                                                     |
 | GAME_PORT         | 7777                                       | Game port. Must match the published host port                                 |
 | QUERY_PORT        | 27015                                      | Query port. Steam query port.                                                 |
@@ -189,7 +190,7 @@ Multipliers: `1` is normal, lower is slower or easier, higher is faster or harde
 > [!NOTE]
 > The server expects mods to be in `/server-files/Mods` and that directory is scanned by the server on startup.
 > Nexus mods and Steam Workshop mods can both be added to the server.
-> Mods downloaded from the workshop will automatically be moved here and formatted as the server expects
+> Mods downloaded from the workshop will automatically be moved here and formatted as the server expects, removing the mod id from the environment variable will delete it from the server. 
 
 ## Support
 
