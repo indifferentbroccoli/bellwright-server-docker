@@ -24,8 +24,8 @@ Windows-only and runs via Wine.
 | Resource | Minimum | Recommended |
 |----------|---------|-------------|
 | CPU      | 2 cores | 4+ cores    |
-| RAM      | 4GB     | 8GB         |
-| Storage  | 10GB    | 20GB        |
+| RAM      | 8GB     | 16GB         |
+| Storage  | 15GB    | 20GB        |
 
 ## How to use
 
@@ -89,7 +89,7 @@ docker run -d \
 | UPDATE_ON_START   | true                                       | Download and validate server files on every startup. Set to `false` to skip   |
 | STEAM_BRANCH      | public                                     | Steam branch to install                                                       |
 | BACKUPS_TO_KEEP   | 2                                          | Number of world backups taken on startup to keep                              |
-| MOD_IDS           |                                            | Optional: Steam Workshop mod IDs separated by semicolons, e.g. `6411576;6366173` |
+| MOD_IDS           |                                            | Optional: Steam Workshop mod IDs separated by commas, e.g. `6411576,6366173` |
 
 ## Port Forwarding
 
@@ -102,6 +102,94 @@ Forward the following ports to your server:
 > [!NOTE]
 > The server advertises its own ports to Steam, so to use different ports change `GAME_PORT`/`QUERY_PORT`
 > and publish them on the same host port, e.g. `7780:7780/udp`. Mapping `7780:7777/udp` will not work.
+
+## World Settings
+World settings are applied on startup in our container via the file `/server-files/Bellwright$ vim Saved/Config/WindowsServer/world-settings.json`
+
+#### Raids
+
+| Setting | Description | Type | Default | Options |
+|---|---|---|---|---|
+| `raids_enabled` | Enable raids on your settlements | bool | `true` | `true`, `false` |
+| `raids_on_outposts_enabled` | Allow raids to target outposts | bool | `true` | `true`, `false` |
+| `raid_frequency` | How often raids happen | enum | `Medium` | `Low`, `Medium`, `High` |
+| `raid_strength` | How strong raids are | enum | `Medium` | `Easy`, `Medium`, `Hard`, `VeryHard`, `Impossible` |
+| `brigands_raid_frequency` | How often brigand reclamation parties attack | enum | `Medium` | `Low`, `Medium`, `High` |
+| `brigands_raid_strength` | How strong brigand reclamation parties are | enum | `Medium` | `Easy`, `Medium`, `Hard`, `VeryHard`, `Impossible` |
+| `multiple_threats_enabled` | Allow multiple threats at the same time | bool | `false` | `true`, `false` |
+
+#### Bandits
+
+| Setting | Description | Type | Default | Options |
+|---|---|---|---|---|
+| `bandits_migration_frequency` | How often bandits migrate and set up new camps | enum | `Medium` | `None`, `Low`, `Medium`, `High` |
+| `bandit_patrols_frequency` | How often bandit patrols roam | enum | `Medium` | `Low`, `Medium`, `High` |
+| `bandit_patrols_strength` | How strong bandit patrols are | enum | `Medium` | `Low`, `Medium`, `High` |
+
+#### Survival
+
+Multipliers: `1` is normal, lower is slower or easier, higher is faster or harder.
+
+| Setting | Description | Type | Default | Range |
+|---|---|---|---|---|
+| `food_spoilage_speed` | How fast food spoils | number | `1` | `0.25` – `2` |
+| `hunger_speed` | How fast characters get hungry | number | `1` | `0.25` – `2` |
+| `equipment_breaking_speed` | How fast equipment wears out | number | `1` | `0.25` – `2` |
+| `skills_learning_speed` | How fast skills level up | number | `1` | `0.5` – `2` |
+
+#### Combat
+
+| Setting | Description | Type | Default | Options / Range |
+|---|---|---|---|---|
+| `melee_damage` | Melee damage multiplier | number | `1` | `0.25` – `4` |
+| `ranged_damage` | Ranged damage multiplier | number | `1` | `0.25` – `4` |
+| `weapon_requirements_enabled` | Weapons require the matching skill level | bool | `true` | `true`, `false` |
+| `armor_requirements_enabled` | Armor requires the matching skill level | bool | `true` | `true`, `false` |
+
+#### Villages
+
+| Setting | Description | Type | Default | Range |
+|---|---|---|---|---|
+| `village_needs` | How much villages need (consumption) | number | `1` | `0.25` – `2` |
+| `village_needs_prosperity_reward` | Prosperity gained when village needs are met | number | `1` | `0.5` – `2` |
+| `village_needs_prosperity_penalty` | Prosperity lost when village needs aren't met | number | `1` | `0.25` – `2` |
+
+#### Other
+
+| Setting | Description | Type | Default | Options |
+|---|---|---|---|---|
+| `fishing_difficulty_preset` | Fishing minigame difficulty | enum | `Medium` | `Easy`, `Medium`, `Hard`, `VeryHard` |
+| `show_dialogue_choice_effects` | Show the effects of dialogue choices before picking | bool | `true` | `true`, `false` |
+
+> [!WARNING]
+> The file needs to be formatted as a proper json.
+> Enum values are case-sensitive: `VeryHard`, not `Very hard`. Invalid values are rejected by the server and logged at startup.
+
+## Mist Admin CLI
+
+> [!NOTE]
+> To run mist admin commands you'll use docker exec like so: `sudo docker exec bellwright /home/steam/server/bw-admin.sh [command]`
+
+### Available Commands
+| Command            | Arguments            | What it does                                                                                                                                      |
+| ------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `status`           | none                 | Returns `uptime_s`, `save_file`, `max_players`, `players`, `heartbeat_age_ms`, `memory_mb`, `avg_tick_ms`, `build`, `game_version`, `world_ready` |
+| `saveworld`        | none                 | Saves now. It can refuse with `in_combat`, `travel_pending`, `not_in_progress` or `no_world`.                                                     |
+| `shutdown`         | none                 | Saves, then exits (you saw `"save":"queued"`)                                                                                                     |
+| `broadcast`        | `message` (string)   | Sends an in-game announcement                                                                                                                     |
+| `countdown`        | `seconds` (number)   | Shutdown countdown (`ShutdownCountdown`), useful for warning players before a restart                                                             |
+| `countdown_cancel` | none                 | Cancels the countdown                                                                                                                             |
+| `exec`             | `command` (string)   | Runs a server console command                                                                                                                     |
+| `settings_get`     | none                 | Lists the world settings with their `kind`, `label`, `options` and current values                                                                 |
+| `settings_set`     | one or more settings | Changes world rules while the server runs                                                                                                         |
+| `set_server_name`  | `name` (string)      | Renames the server without a restart                                                                                                              |
+
+## Mods
+
+> [!NOTE]
+> The server expects mods to be in `/server-files/Mods` and that directory is scanned by the server on startup.
+> Nexus mods and Steam Workshop mods can both be added to the server.
+> Mods downloaded from the workshop will automatically be moved here and formatted as the server expects
 
 ## Support
 
