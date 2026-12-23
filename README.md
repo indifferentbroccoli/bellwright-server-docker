@@ -1,8 +1,8 @@
 <!-- markdownlint-disable-next-line -->
 ![marketing_assets_banner](https://github.com/user-attachments/assets/b8b4ae5c-06bb-46a7-8d94-903a04595036)
-[![GitHub License](https://img.shields.io/github/license/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/bellwright-server-docker/blob/main/LICENSE)
-[![GitHub Release](https://img.shields.io/github/v/release/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/bellwright-server-docker/releases)
-[![GitHub Repo stars](https://img.shields.io/github/stars/indifferentbroccoli/abiotic-factor-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/bellwright-server-docker)
+[![GitHub License](https://img.shields.io/github/license/indifferentbroccoli/bellwright-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/bellwright-server-docker/blob/main/LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/indifferentbroccoli/bellwright-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/bellwright-server-docker/releases)
+[![GitHub Repo stars](https://img.shields.io/github/stars/indifferentbroccoli/bellwright-server-docker?style=for-the-badge&color=6aa84f)](https://github.com/indifferentbroccoli/bellwright-server-docker)
 [![Discord](https://img.shields.io/discord/798321161082896395?style=for-the-badge&label=Discord&labelColor=5865F2&color=6aa84f)](https://discord.gg/indifferentbroccoli)
 [![Docker Pulls](https://img.shields.io/docker/pulls/indifferentbroccoli/bellwright-server-docker?style=for-the-badge&color=6aa84f)](https://hub.docker.com/r/indifferentbroccoli/bellwright-server-docker)
 
@@ -16,7 +16,7 @@ Eat lag for breakfast
 
 ## Bellwright Dedicated Server Docker
 
-A Docker container for running anBellwright dedicated server. Server files are downloaded with
+A Docker container for running a Bellwright dedicated server. Server files are downloaded with
 [DepotDownloader](https://github.com/SteamRE/DepotDownloader). The server binary is
 Windows-only and runs via Wine.
 
@@ -197,4 +197,3 @@ Multipliers: `1` is normal, lower is slower or easier, higher is faster or harde
 For issues and questions:
 * GitHub Issues: [Report an issue](https://github.com/indifferentbroccoli/bellwright-server-docker/issues)
 * Game Server Hosting: [indifferentbroccoli.com](https://indifferentbroccoli.com)
--->
